@@ -30,17 +30,21 @@ export const EditRecipePage = () => {
     };
 
     const onSubmit = (values) => {
-        if (recipe.id) {
-            api.post(
-                "/recipes/edit_recipe/" + recipe.id,
+        if (recipe?.id) {
+            api.patch(
+                "/recipes/update_recipe/" + recipe.id + "/",
                 values,
-                localStorage.getItem("accessToken")
+                localStorage.getItem("access_token")
             ).then();
             nav("/recipe/" + recipe.id, { replace: true });
         } else {
-            api.post("/recipes/add_recipe", values, localStorage.getItem("accessToken")).then();
+            api.post(
+                "/recipes/create_recipe/",
+                values,
+                localStorage.getItem("access_token")
+            ).then();
             dispatch(addMyRecipes(values));
-            nav("/myRecipes");
+            nav("/recipe/" + recipe.id, { replace: true });
         }
     };
 

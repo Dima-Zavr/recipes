@@ -12,8 +12,8 @@ export const parseParams = (url, params) => {
                 appendFilters(value, fullKey);
             } else if (Array.isArray(value)) {
                 // Если значение — массив, добавляем каждый элемент отдельно
-                value.forEach((item, index) => {
-                    queryParams.append(`${fullKey}[${index}]`, item);
+                value.forEach((item) => {
+                    queryParams.append(`${fullKey}`, item);
                 });
             } else {
                 // Если значение — примитив, добавляем его как query-параметр

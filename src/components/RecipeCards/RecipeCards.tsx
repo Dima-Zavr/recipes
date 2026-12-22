@@ -33,7 +33,7 @@ export const RecipeCards = ({ recipesData, filters = {}, addRecipes }) => {
         api.get(
             "/recipes/card_recipes" + pathName,
             params,
-            localStorage.getItem("accessToken")
+            localStorage.getItem("access_token")
         ).then((response) => {
             dispatch(addRecipes(response.recipes));
             //dispatch(addSort(response.sort))

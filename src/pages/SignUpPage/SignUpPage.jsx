@@ -23,9 +23,9 @@ export const SignUpPage = () => {
     };
 
     const onSubmit = (values) => {
-        api.post("/auth/register", values).then((response) => {
-            localStorage.setItem("accessToken", response.accessToken);
-            setCookie("refreshToken", response.refreshToken, 14);
+        api.post("/auth/register/", values).then((response) => {
+            localStorage.setItem("access_token", response.access_token);
+            setCookie("refresh_token", response.refresh_token, 14);
             dispatch(resetState());
             nav("/allRecipes");
         });

@@ -14,7 +14,11 @@ export const like = (event, dispatch, recipe, isLike) => {
         dispatch(addLikeRecipes([newRecipe]));
     }
 
-    api.get("/recipes/like_recipe/" + recipe.id, {}, localStorage.getItem("accessToken")).then();
+    api.post(
+        "/recipes/like_recipe/" + recipe.id + "/",
+        {},
+        localStorage.getItem("access_token")
+    ).then();
 
     dispatch(changeAllRecipes({ id: recipe.id }));
     dispatch(changeMyRecipes({ id: recipe.id }));

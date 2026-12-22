@@ -26,7 +26,7 @@ export const RecipePage = () => {
                 <Slider photos={recipe.photos} />
             </Content>
             <RecipeSteps steps={recipe.cook_steps} />
-            {recipe.isMyRecipe && (
+            {recipe.is_my_recipe && (
                 <HangButton
                     view="primary"
                     onClick={() => nav(`/changeRecipe/${recipe.id}`, { replace: true })}
