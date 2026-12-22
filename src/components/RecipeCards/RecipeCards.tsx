@@ -33,7 +33,7 @@ export const RecipeCards = ({ recipesData, filters = {}, addRecipes }) => {
         api.get(
             "/recipes/card_recipes" + pathName,
             params,
-            localStorage.getItem("accessToken")
+            localStorage.getItem("access_token")
         ).then((response) => {
             dispatch(addRecipes(response.recipes));
             //dispatch(addSort(response.sort))
@@ -53,7 +53,7 @@ export const RecipeCards = ({ recipesData, filters = {}, addRecipes }) => {
         >
             <Ul>
                 {recipesData.recipes?.map((recipe) => (
-                    <li key={recipe._id}>
+                    <li key={recipe.id}>
                         <RecipeCard recipe={recipe} />
                     </li>
                 ))}

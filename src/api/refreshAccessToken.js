@@ -5,34 +5,34 @@ import { BASE_URL } from "./api";
 export async function refreshAccessToken() {
     try {
         // Получаем refresh token из cookies
-        const refreshToken = getCookie("refreshToken");
+        const refresh_token = getCookie("refresh_token");
 
-        if (!refreshToken) {
-            localStorage.removeItem("accessToken");
+        if (!refresh_token) {
+            localStorage.removeItem("access_token");
             throw new Error("Refresh token отсутствует");
         }
 
         // Отправляем запрос на обновление токенов
-        const response = await fetch(BASE_URL + "/auth/update_token", {
+        const response = await fetch(BASE_URL + "/auth/update_token/", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ refreshToken })
+            body: JSON.stringify({ refresh_token })
         });
 
         const data = await response.json();
 
-        if (!data.accessToken) {
+        if (!data.access_token) {
             throw new Error("Не удалось обновить access token");
         }
 
         // Сохраняем новый access token и refresh token
-        localStorage.setItem("accessToken", data.accessToken);
-        setCookie("refreshToken", data.refreshToken, 14);
+        localStorage.setItem("access_token", data.access_token);
+        setCookie("refresh_token", data.refresh_token, 14);
 
         // Возвращаем новый access token
-        return data.accessToken;
+        return data.access_token;
     } catch (error) {
         console.error("Ошибка при обновлении токена: ", error);
         throw error;

@@ -31,7 +31,7 @@ export const PageHeader = () => {
                     <S.Left>
                         <S.Logo src={logo} alt="website logo" />
                         <S.Title to="allRecipes">Все рецепты</S.Title>
-                        {!!localStorage.getItem("accessToken") && (
+                        {!!localStorage.getItem("access_token") && (
                             <>
                                 <S.Title to="myRecipes">Мои рецепты</S.Title>
                                 <S.Title to="likeRecipes">Избранные рецепты</S.Title>
@@ -43,10 +43,10 @@ export const PageHeader = () => {
                             {theme.type === "light" ? <SunIcon /> : <MoonIcon />}
                         </S.Theme>
                         <S.Profile
-                            to={localStorage.getItem("accessToken") ? "/profile" : "/signin"}
+                            to={localStorage.getItem("access_token") ? "/profile" : "/signin"}
                         >
                             <ProfileIcon />
-                            {localStorage.getItem("accessToken") ? "Профиль" : "Войти"}
+                            {localStorage.getItem("access_token") ? "Профиль" : "Войти"}
                         </S.Profile>
                     </S.Right>
                 </S.Header>

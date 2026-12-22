@@ -16,7 +16,7 @@ export const ChangePasswordModal = ({ setIsChangePassOpen }) => {
     };
 
     const onSubmit = (values) => {
-        api.post("/user/change_password", values, localStorage.getItem("accessToken")).then(
+        api.post("/auth/change_password/", values, localStorage.getItem("access_token")).then(
             (response) => {
                 if (response.message === "Пароль изменен") {
                     location.reload();

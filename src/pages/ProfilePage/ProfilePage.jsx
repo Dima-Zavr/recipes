@@ -22,7 +22,7 @@ export const ProfilePage = () => {
 
     const logOut = (event) => {
         event.stopPropagation();
-        localStorage.removeItem("accessToken");
+        localStorage.removeItem("access_token");
         dispatch(resetState());
         nav("/allRecipes");
         location.reload();
@@ -35,11 +35,11 @@ export const ProfilePage = () => {
                 <tbody>
                     <tr>
                         <th>Фамилия</th>
-                        <td>{user.lastname}</td>
+                        <td>{user.last_name}</td>
                     </tr>
                     <tr>
                         <th>Имя</th>
-                        <td>{user.firstname}</td>
+                        <td>{user.first_name}</td>
                     </tr>
                     <tr>
                         <th>Email</th>
@@ -47,15 +47,15 @@ export const ProfilePage = () => {
                     </tr>
                     <tr>
                         <th>Кол-во созданных рецептов</th>
-                        <td>{user.created_recipes}</td>
+                        <td>{user.created_recipes_count}</td>
                     </tr>
                     <tr>
                         <th>Кол-во избранных рецептов</th>
-                        <td>{user.liked_recipes}</td>
+                        <td>{user.liked_recipes_count}</td>
                     </tr>
                     <tr>
                         <th>Дата создания аккаунта</th>
-                        <td>{date(user.createdAt)}</td>
+                        <td>{date(user.created_at)}</td>
                     </tr>
                 </tbody>
             </Table>

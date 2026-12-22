@@ -7,17 +7,21 @@ export const like = (event, dispatch, recipe, isLike) => {
     event.stopPropagation();
 
     if (isLike) {
-        dispatch(eraseLikeRecipes(recipe._id));
+        dispatch(eraseLikeRecipes(recipe.id));
     } else {
         const newRecipe = Object.assign({}, recipe);
         newRecipe.like = !isLike;
         dispatch(addLikeRecipes([newRecipe]));
     }
 
-    api.get("/recipes/like_recipe/" + recipe._id, {}, localStorage.getItem("accessToken")).then();
+    api.post(
+        "/recipes/like_recipe/" + recipe.id + "/",
+        {},
+        localStorage.getItem("access_token")
+    ).then();
 
-    dispatch(changeAllRecipes({ id: recipe._id }));
-    dispatch(changeMyRecipes({ id: recipe._id }));
+    dispatch(changeAllRecipes({ id: recipe.id }));
+    dispatch(changeMyRecipes({ id: recipe.id }));
 
     return !isLike;
 };

@@ -45,7 +45,7 @@ const router = createBrowserRouter([
                         .get(
                             "/recipes/inf_recipe/" + params.recipeId,
                             {},
-                            localStorage.getItem("accessToken")
+                            localStorage.getItem("access_token")
                         )
                         .then((response) => response);
                 }
@@ -62,7 +62,7 @@ const router = createBrowserRouter([
                         .get(
                             "/recipes/inf_recipe/" + params.recipeId,
                             {},
-                            localStorage.getItem("accessToken")
+                            localStorage.getItem("access_token")
                         )
                         .then((response) => response);
                 }
@@ -72,7 +72,7 @@ const router = createBrowserRouter([
                 element: <ProfilePage />,
                 loader: async () => {
                     return await api
-                        .get("/user/get_data", {}, localStorage.getItem("accessToken"))
+                        .get("/auth/get_data", {}, localStorage.getItem("access_token"))
                         .then((response) => response);
                 }
             }

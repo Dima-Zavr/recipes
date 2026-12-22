@@ -16,8 +16,7 @@ export const ChangeDataModal = ({ user, setIsChangeDataOpen }) => {
     };
 
     const onSubmit = (values) => {
-        console.log("Привет");
-        api.post("/user/change_data", values, localStorage.getItem("accessToken")).then(
+        api.post("/auth/change_data/", values, localStorage.getItem("access_token")).then(
             (response) => {
                 if (response.message === "Данные изменены") {
                     location.reload();
