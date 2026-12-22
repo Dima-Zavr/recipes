@@ -30,13 +30,13 @@ export const EditRecipePage = () => {
     };
 
     const onSubmit = (values) => {
-        if (recipe._id) {
+        if (recipe.id) {
             api.post(
-                "/recipes/edit_recipe/" + recipe._id,
+                "/recipes/edit_recipe/" + recipe.id,
                 values,
                 localStorage.getItem("accessToken")
             ).then();
-            nav("/recipe/" + recipe._id, { replace: true });
+            nav("/recipe/" + recipe.id, { replace: true });
         } else {
             api.post("/recipes/add_recipe", values, localStorage.getItem("accessToken")).then();
             dispatch(addMyRecipes(values));

@@ -30,7 +30,7 @@ export const Filters = ({ key, filters, changeFilters, setIsFiltersOpen }) => {
 
     const removeFilters = () => {
         const newDefaultFilters = defaultFilters;
-        delete newDefaultFilters._id;
+        delete newDefaultFilters.id;
         newDefaultFilters.types = [];
         dispatch(changeFilters(newDefaultFilters));
         setIsFiltersOpen(false);

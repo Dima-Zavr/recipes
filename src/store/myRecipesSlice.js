@@ -17,7 +17,7 @@ export const myRecipesSlice = createSlice({
         },
         changeMyRecipes: (state, action) => {
             state.recipesData.recipes = state.recipesData.recipes.map((el) => {
-                if (el._id === action.payload.id) {
+                if (el.id === action.payload.id) {
                     el.like = !el.like;
                     return el;
                 }

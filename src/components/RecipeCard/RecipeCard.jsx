@@ -15,7 +15,7 @@ export const RecipeCard = ({ recipe }) => {
     return (
         <Main
             onClick={() => {
-                nav(`/recipe/${recipe._id}`);
+                nav(`/recipe/${recipe.id}`);
             }}
         >
             <Picture>

@@ -53,7 +53,7 @@ export const RecipeCards = ({ recipesData, filters = {}, addRecipes }) => {
         >
             <Ul>
                 {recipesData.recipes?.map((recipe) => (
-                    <li key={recipe._id}>
+                    <li key={recipe.id}>
                         <RecipeCard recipe={recipe} />
                     </li>
                 ))}

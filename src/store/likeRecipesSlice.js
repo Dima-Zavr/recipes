@@ -17,7 +17,7 @@ export const likeRecipesSlice = createSlice({
         },
         eraseLikeRecipes: (state, action) => {
             state.recipesData.recipes = state.recipesData.recipes.filter(
-                (el) => el._id !== action.payload
+                (el) => el.id !== action.payload
             );
             state.recipesData.page =
                 Math.ceil(state.recipesData.recipes.length / state.recipesData.limit) + 1;

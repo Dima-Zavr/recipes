@@ -29,7 +29,7 @@ export const RecipePage = () => {
             {recipe.isMyRecipe && (
                 <HangButton
                     view="primary"
-                    onClick={() => nav(`/changeRecipe/${recipe._id}`, { replace: true })}
+                    onClick={() => nav(`/changeRecipe/${recipe.id}`, { replace: true })}
                 >
                     <EditIcon />
                     <span>Изменить рецепт</span>
