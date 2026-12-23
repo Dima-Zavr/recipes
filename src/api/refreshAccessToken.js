@@ -1,4 +1,4 @@
-import { getCookie, setCookie } from "../helpers/cookie";
+import { deleteCookie, getCookie, setCookie } from "../helpers/cookie";
 
 import { BASE_URL } from "./api";
 
@@ -23,8 +23,13 @@ export async function refreshAccessToken() {
 
         const data = await response.json();
 
-        if (!data.access_token) {
-            throw new Error("Не удалось обновить access token");
+        // Refresh token недействителен или истёк
+        if (!response.ok || !data.access_token || !data.refresh_token) {
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem("access_token");
+                deleteCookie("refresh_token");
+            }
+            throw new Error(data.message || "Не удалось обновить токены");
         }
 
         // Сохраняем новый access token и refresh token
