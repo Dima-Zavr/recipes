@@ -8,6 +8,7 @@ import * as yup from "yup";
 
 import { api } from "../../api/api";
 import { ArrayInput } from "../../components/ArrayInput/ArrayInput";
+import { ImageInput } from "../../components/ImageInput/ImageInput";
 import { Input } from "../../components/Input/Input";
 import { PageLayout } from "../../components/PageLayout/PageLayout";
 import { addMyRecipes } from "../../store/myRecipesSlice";
@@ -22,7 +23,7 @@ export const EditRecipePage = () => {
         name: recipe?.name ? recipe.name : "",
         cook_time: recipe?.cook_time ? recipe.cook_time : "",
         calories: recipe?.calories ? recipe.calories : "",
-        type: recipe?.type ? recipe.type : "",
+        dishtypes: recipe?.dishtypes ? recipe.dishtypes : [],
         photos: recipe?.photos ? recipe.photos : [],
         ingredients: recipe?.ingredients ? recipe.ingredients : [],
         equipments: recipe?.equipments ? recipe.equipments : [],
@@ -30,17 +31,27 @@ export const EditRecipePage = () => {
     };
 
     const onSubmit = (values) => {
+        const formData = new FormData();
+
+        Object.entries(values).forEach(([key, value]) => {
+            if (Array.isArray(value)) {
+                value.forEach((item) => formData.append(key, item));
+            } else {
+                formData.append(key, value);
+            }
+        });
+
         if (recipe?.id) {
             api.patch(
                 "/recipes/update_recipe/" + recipe.id + "/",
-                values,
+                formData,
                 localStorage.getItem("access_token")
             ).then();
             nav("/recipe/" + recipe.id, { replace: true });
         } else {
             api.post(
                 "/recipes/create_recipe/",
-                values,
+                formData,
                 localStorage.getItem("access_token")
             ).then();
             dispatch(addMyRecipes(values));
@@ -56,8 +67,21 @@ export const EditRecipePage = () => {
             .required("Обязательное поле!"),
         cook_time: yup.number().required("Обязательное поле!"),
         calories: yup.number().required("Обязательное поле!"),
-        type: yup.string().required("Обязательное поле!"),
-        photos: yup.array().of(yup.string()).min(1, "Добавьте хотя бы одну ссылку на фото"),
+        dishtypes: yup.array().of(yup.string()).min(1, "Добавьте хотя бы один ингредиент"),
+        photos: yup
+            .array()
+            .of(
+                yup
+                    .mixed()
+                    .test(
+                        "is-image",
+                        "Можно загрузить только изображения",
+                        (value) =>
+                            typeof value === "string" ||
+                            (value instanceof File && value.type.startsWith("image/"))
+                    )
+            )
+            .min(1, "Добавьте хотя бы одно фото"),
         ingredients: yup.array().of(yup.string()).min(1, "Добавьте хотя бы один ингредиент"),
         equipments: yup.array().of(yup.string()).min(1, "Добавьте хотя бы одно оборудование"),
         cook_steps: yup.array().of(yup.string()).min(1, "Добавьте хотя бы один шаг приготовления")
@@ -92,19 +116,19 @@ export const EditRecipePage = () => {
                                 name="calories"
                                 placeholder="Укажите количество каллорий"
                             />
-                            <Input
-                                label="Тип блюда"
-                                type="text"
-                                name="type"
-                                placeholder="Введите тип блюда"
-                            />
                         </Inputs>
                         <ArrayInput
+                            label="Тип блюда"
+                            name="dishtypes"
+                            values={values.dishtypes}
+                            setFieldValue={setFieldValue}
+                            placeholder="Введите тип блюда"
+                        />
+                        <ImageInput
                             label="Фотографии"
                             name="photos"
                             values={values.photos}
                             setFieldValue={setFieldValue}
-                            placeholder="Добавьте ссылки на фото"
                         />
                         <ArrayInput
                             label="Ингредиенты"

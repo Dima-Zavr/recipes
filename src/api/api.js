@@ -1,7 +1,7 @@
 import { parseParams } from "./parseParams";
 import { refreshAccessToken } from "./refreshAccessToken";
 
-export const BASE_URL = "http://localhost:8000/api";
+export const BASE_URL = "http://127.0.0.1:8000/api";
 
 export const api = {
     get: async function (path, params = {}, token = null) {
@@ -36,10 +36,11 @@ export const api = {
     },
     post: async function (path, element = {}, token = null) {
         try {
+            const isFormData = element instanceof FormData;
             const response = await fetch(this.createUrl(path), {
                 method: "POST",
-                headers: this.createHeader(token),
-                body: JSON.stringify(element)
+                headers: this.createHeader(token, isFormData),
+                body: isFormData ? element : JSON.stringify(element)
             });
 
             // Проверяем статус ответа
@@ -50,8 +51,8 @@ export const api = {
                 // Повторяем запрос с новым access token
                 const newResponse = await fetch(this.createUrl(path), {
                     method: "POST",
-                    headers: this.createHeader(newAccessToken),
-                    body: JSON.stringify(element)
+                    headers: this.createHeader(newAccessToken, isFormData),
+                    body: isFormData ? element : JSON.stringify(element)
                 });
 
                 return await newResponse.json();
@@ -65,10 +66,11 @@ export const api = {
     },
     put: async function (path, element = {}, token = null) {
         try {
+            const isFormData = element instanceof FormData;
             const response = await fetch(this.createUrl(path), {
                 method: "PUT",
-                headers: this.createHeader(token),
-                body: JSON.stringify(element)
+                headers: this.createHeader(token, isFormData),
+                body: isFormData ? element : JSON.stringify(element)
             });
 
             return await response.json();
@@ -79,10 +81,11 @@ export const api = {
     },
     patch: async function (path, element = {}, token = null) {
         try {
+            const isFormData = element instanceof FormData;
             const response = await fetch(this.createUrl(path), {
                 method: "PATCH",
-                headers: this.createHeader(token),
-                body: JSON.stringify(element)
+                headers: this.createHeader(token, isFormData),
+                body: isFormData ? element : JSON.stringify(element)
             });
 
             return await response.json();
@@ -113,8 +116,11 @@ export const api = {
         }
         return urlWithParams;
     },
-    createHeader: function (token) {
-        const headers = { "Content-Type": "application/json" };
+    createHeader: function (token, isFormData = false) {
+        const headers = {};
+        if (!isFormData) {
+            headers["Content-Type"] = "application/json";
+        }
         if (token) {
             headers["Authorization"] = `Bearer ${token}`;
         }
